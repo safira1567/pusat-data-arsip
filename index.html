@@ -238,13 +238,14 @@ function cardHTML(href,title,desc,tagTxt,tagCls,n,unit,i){return`<a class="card 
 function sheetTag(n){const c=cnt(n);return c===null||cache[n].missing?['Belum ada sheet','']:c===0?['Masih kosong','w']:[src[n]==='snap'?'Data cadangan':'Terhubung','ok']}
 const IC={a:'<svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg>',b:'<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>',c:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>',d:'<svg viewBox="0 0 24 24"><path d="M12 8v5M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>'};
 async function viewDash(){document.body.classList.add('home');const v=$('#view');v.innerHTML='<div class="empty">Memuat data arsip…</div>';await loadAll(false);buildSide();
- const total=ALL.reduce((a,n)=>a+(cnt(n)||0),0),found=ALL.filter(n=>!cache[n].missing),empty=found.filter(n=>cnt(n)===0).length,miss=ALL.length-found.length,snap=found.some(n=>src[n]==='snap');
+ const total=ALL.reduce((a,n)=>a+(cnt(n)||0),0),found=ALL.filter(n=>!cache[n].missing),empty=found.filter(n=>cnt(n)===0).length,miss=ALL.length-found.length,live=found.filter(n=>src[n]==='live'),sn=found.filter(n=>src[n]==='snap');
+ const noteH=!sn.length?'':!live.length?`<div class="note"><b>Mode data cadangan.</b> Spreadsheet belum bisa dibaca langsung. Di Google Sheets, klik Bagikan lalu ubah akses umum menjadi "Siapa saja yang memiliki link: Pelihat", kemudian tekan Segarkan.</div>`:`<div class="note"><b>${live.length} sheet terbaca langsung dari spreadsheet.</b> ${sn.length} sheet memakai data cadangan karena tab-nya belum ada di spreadsheet atau namanya berbeda: <i>${sn.map(n=>esc(n.replace(/_/g,' · '))).join(', ')}</i>. Pastikan nama tab sama persis, lalu tekan Segarkan.</div>`;
  v.innerHTML=`<section class="hero"><div class="wrap hero-in"><div><div class="eyebrow"><i></i>Arsip digital</div><p class="kick">PUSAT HALAL UNIVERSITAS AIRLANGGA</p>
   <h2>MENJAMIN <em>KEHALALAN,</em> MEMASTIKAN KEBAIKAN.</h2><p class="lead">Semua arsip Pusat Halal dikelompokkan per divisi dan lembaga, terhubung langsung ke Google Sheets Anda. Cari arsip, buka berkas, dan buat surat resmi dari satu tempat.</p>
   <div class="cta"><a class="btn gold" href="#/surat">Buat surat resmi</a><a class="btn outline" href="${SHEET_URL}" target="_blank" rel="noopener">Buka Google Sheets</a></div></div>
   <div class="orbit"><span class="o2"></span><span class="d1"></span><span class="d2"></span><div class="core"><b data-n="${total}">0</b><small>total arsip</small></div></div></div></section>
- <div class="wrap dash">${snap?`<div class="note"><b>Mode data cadangan.</b> Spreadsheet belum bisa dibaca langsung. Di Google Sheets, klik Bagikan lalu ubah akses umum menjadi "Siapa saja yang memiliki link: Pelihat", kemudian tekan Segarkan.</div>`:''}
- <div class="stats">${[[DIV.length+ORG.length,'Divisi dan lembaga','#e6eefb','#143f7e',IC.a],[found.length,'Sheet terhubung','#dcfce7','#166534',IC.b],[empty,'Sheet masih kosong','#fff4d6','#8a5a00',IC.c],[miss,'Sheet belum ditemukan','#fde8e8','#b42318',IC.d]].map(s=>`<div class="stat"><div class="ico" style="background:${s[2]};color:${s[3]}">${s[4]}</div><div><b data-n="${s[0]}">0</b><small>${s[1]}</small></div></div>`).join('')}</div>
+ <div class="wrap dash">${noteH}
+ <div class="stats">${[[DIV.length+ORG.length,'Divisi dan lembaga','#e6eefb','#143f7e',IC.a],[live.length,'Sheet terbaca langsung','#dcfce7','#166534',IC.b],[empty,'Sheet masih kosong','#fff4d6','#8a5a00',IC.c],[miss+sn.length,'Belum terbaca langsung','#fde8e8','#b42318',IC.d]].map(s=>`<div class="stat"><div class="ico" style="background:${s[2]};color:${s[3]}">${s[4]}</div><div><b data-n="${s[0]}">0</b><small>${s[1]}</small></div></div>`).join('')}</div>
  <div class="sec"><h4>Arsip per divisi</h4><small>Klik kartu untuk membuka</small></div>
  <div class="grid">${DIV.map((d,i)=>{const t=sheetTag(d[1]);return cardHTML('#/s/'+encodeURIComponent(d[1]),d[0],d[2],t[0],t[1],cnt(d[1])||0,'arsip',i)}).join('')}</div>
  <div class="sec"><h4>Lembaga dan dokumen</h4><small>Beberapa sub-arsip dalam satu folder</small></div>
@@ -315,14 +316,14 @@ async function mkLetter(blank){try{if(!window.JSZip)throw new Error('Pustaka JSZ
  if(!blank){const auto=$('#s_auto').checked,raw=id=>($('#'+id).value||'').trim(),TT=t=>auto?title(t):t,SS=t=>auto?sent(t):t;
   const L='<w:tabs><w:tab w:val="left" w:pos="1440"/></w:tabs>',LR='<w:tabs><w:tab w:val="left" w:pos="1440"/><w:tab w:val="right" w:pos="9029"/></w:tabs>',ID='<w:tabs><w:tab w:val="left" w:pos="2160"/></w:tabs><w:ind w:left="720"/>',SP='<w:spacing w:after="120" w:line="276" w:lineRule="auto"/>',SG='<w:keepNext/><w:ind w:left="3960"/>';
   const para=t=>String(t||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>{x=SS(x);return P(SP+'<w:jc w:val="both"/>',R(x))}).join('');
-  const ev=[];if(raw('s_ha'))ev.push(P(ID,R('hari, tanggal')+TB+R(': '+tgl(raw('s_ha'),true))));
-  if(raw('s_w1'))ev.push(P(ID,R('waktu')+TB+R(': '+jam(raw('s_w1'))+' WIB s.d. '+(raw('s_w2')?jam(raw('s_w2'))+' WIB':'selesai'))));
-  if(raw('s_tp'))ev.push(P(ID,R('tempat')+TB+R(': '+TT(raw('s_tp')))));
+  const ev=[];if(raw('s_ha'))ev.push(P(ID,R('Hari, tanggal')+TB+R(': '+tgl(raw('s_ha'),true))));
+  if(raw('s_w1'))ev.push(P(ID,R('Waktu')+TB+R(': '+jam(raw('s_w1'))+' WIB s.d. '+(raw('s_w2')?jam(raw('s_w2'))+' WIB':'selesai'))));
+  if(raw('s_tp'))ev.push(P(ID,R('Tempat')+TB+R(': '+TT(raw('s_tp')))));
   const yl=raw('s_yth').split(/\n+/).map(x=>x.trim()).filter(Boolean),yth=yl.length?yl.map((x,i)=>P('',R((i?'':'Yth. ')+TT(x.replace(/^Yth\.?\s*/i,''))))).join(''):P('',R('Yth. …'));
   const lok=TT(raw('s_lok')||'Surabaya'),jab=raw('s_jab'),nm=raw('s_nm'),nip=raw('s_nip').replace(/^NIP\s*/i,''),SGP=t=>P('<w:keepNext/><w:ind w:left="3960"/>',R(t));
   const sg=(jab||nm)?P('<w:keepNext/>')+SGP(lok+', '+tgl(raw('s_tg')))+(jab?SGP(TT(jab)+','):'')+SGP('')+SGP('')+SGP('')+(nm?SGP(TT(nm)):'')+(nip?P('<w:ind w:left="3960"/>',R('NIP '+nip)):''):'';
   const body=P('')+P(LR,R('Nomor')+TB+R(': '+(auto?raw('s_no').toUpperCase():raw('s_no')))+TB+R(tgl(raw('s_tg'))))+P(L,R('Hal')+TB+R(': '+TT(raw('s_hal'))))+P(L,R('Lampiran')+TB+R(': '+(SS(raw('s_lamp'))||'-')))+P('')
-   +yth+P('',R('Di '+TT(raw('s_di')||'Tempat')))+P('')+para(raw('s_isi'))+(ev.length?P('')+ev.join('')+P(''):P(''))+para(raw('s_pen'))+sg;
+   +yth+P('',R('di '+TT(raw('s_di')||'Tempat')))+P('')+para(raw('s_isi'))+(ev.length?P('')+ev.join('')+P(''):P(''))+para(raw('s_pen'))+sg;
   let xml=await z.file('word/document.xml').async('string');
   xml=xml.replace(/<w:body>[\s\S]*?(<w:sectPr)/,(m,t)=>'<w:body>'+body+t);z.file('word/document.xml',xml);
   name='Surat_'+(raw('s_hal')||'Pusat_Halal').replace(/[^\w]+/g,'_').slice(0,40)+'.docx'}
