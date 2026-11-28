@@ -16,6 +16,12 @@ Dashboard arsip berbasis HTML statis (tanpa server). Data dibaca dari Google She
 
 Seluruh folder, termasuk `assets/`, harus ikut diunggah ke GitHub.
 
+## Menambah menu atau folder baru
+Buka menu **Kelola kategori** di sidebar. Pilih lokasi (Divisi, LPH, LP3H, LPK, Dokumen Pendukung, atau Folder baru), isi nama kategori dan kolom tabelnya, lalu klik **Buat kategori**. Menu baru langsung muncul di sidebar.
+- Mode terhubung (Apps Script): tab baru otomatis dibuat di Google Sheets, daftar kategori tersimpan di tab `_Kategori`, dan file unggahan masuk ke subfolder Drive per kategori. Semua pengguna melihat menu yang sama.
+- Mode lokal: kategori hanya tersimpan di browser itu.
+- Cara manual: tambahkan satu baris di tab `_Kategori` (kolom Grup, Nama, Sheet, Deskripsi, Kolom) dan buat tab sesuai nama Sheet.
+
 ## Akun login awal
 Pengguna `admin`, kata sandi `pushal2026`.
 

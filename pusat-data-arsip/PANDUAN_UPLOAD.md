@@ -113,3 +113,17 @@ pusat-data-arsip/
 ├── README.md
 └── PANDUAN_UPLOAD.md
 ```
+
+---
+
+# K. Memperbarui Code.gs setelah ada fitur baru
+Jika Anda sudah memasang `Code.gs` sebelumnya, salin ulang isi `Code.gs` terbaru ke Apps Script, simpan, lalu **Terapkan → Kelola deployment → ikon pensil → Versi baru → Terapkan**. URL aplikasi web tidak berubah. Versi terbaru menambahkan pembuatan kategori (tab baru plus daftar `_Kategori`), subfolder Drive per kategori, dan penulisan header otomatis pada tab kosong.
+
+# L. Aturan huruf besar/kecil pada surat
+Saat kotak "Rapikan huruf besar dan kecil otomatis" aktif:
+- Kata hubung dan depan tidak kapital di tengah judul atau nama: dan, di, ke, dari, yang, untuk, pada, dengan, atas, serta, atau, dalam, oleh, kepada.
+- Singkatan baku ditulis kapital: ASEEC, UNAIR, BPJPH, LPH, LP3H, LPK, PT, CV, WIB, NIP, dan sejenisnya. Angka Romawi ditulis kapital (Wakil Dekan I).
+- Gelar dirapikan: Prof., Dr., M.Si., Ph.D, S.Gz.
+- Isi dan penutup: awal kalimat berhuruf kapital. Setelah singkatan seperti s.d., dll., dsb., dan no. huruf tidak dikapitalkan. Setelah tanda titik dua huruf tidak dikapitalkan.
+- Nama hari, bulan, Surabaya, Indonesia, dan Bapak/Ibu dikapitalkan.
+Jika ada istilah khusus yang belum terdaftar, tambahkan ke daftar `ACR` di `index.html`.

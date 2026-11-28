@@ -28,15 +28,46 @@ function doPost(e) {
 
     if (p.action === 'upload') {
       const it = DriveApp.getFoldersByName(FOLDER_NAME);
-      const folder = it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER_NAME);
+      const root = it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER_NAME);
+      const sub = root.getFoldersByName(p.sheet);
+      const folder = sub.hasNext() ? sub.next() : root.createFolder(p.sheet);  // satu subfolder per kategori
       const blob = Utilities.newBlob(Utilities.base64Decode(p.b64), p.mime, p.name);
       const file = folder.createFile(blob);
       file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
       return out_({ ok: true, url: file.getUrl() });
     }
 
-    const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(p.sheet);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    if (p.action === 'addCategory') {
+      if (!ss.getSheetByName(p.sheet)) {
+        const ns = ss.insertSheet(p.sheet);
+        ns.getRange(1, 1, 1, p.cols.length).setValues([p.cols]).setFontWeight('bold');
+        ns.setFrozenRows(1);
+      }
+      let reg = ss.getSheetByName('_Kategori');
+      if (!reg) {
+        reg = ss.insertSheet('_Kategori');
+        reg.getRange(1, 1, 1, 5).setValues([['Grup', 'Nama', 'Sheet', 'Deskripsi', 'Kolom']]).setFontWeight('bold');
+      }
+      reg.appendRow(p.meta);
+      return out_({ ok: true });
+    }
+    if (p.action === 'delCategory') {            // hanya melepas dari menu, tab data tidak dihapus
+      const reg = ss.getSheetByName('_Kategori');
+      if (reg) {
+        const v = reg.getDataRange().getValues();
+        for (let i = v.length - 1; i >= 1; i--) if (String(v[i][2]) === p.sheet) reg.deleteRow(i + 1);
+      }
+      return out_({ ok: true });
+    }
+
+    const sh = ss.getSheetByName(p.sheet);
     if (!sh) return out_({ ok: false, error: 'Sheet "' + p.sheet + '" tidak ditemukan' });
+    if (p.action === 'add' && sh.getLastRow() === 0) {   // tab kosong: tulis header dari kolom formulir
+      const keys = Object.keys(p.data);
+      sh.getRange(1, 1, 1, keys.length).setValues([keys]).setFontWeight('bold');
+    }
     const h = header_(sh);
 
     if (p.action === 'add' || p.action === 'edit') {
