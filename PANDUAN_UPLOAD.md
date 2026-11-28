@@ -49,7 +49,11 @@ git push
 Situs ikut berubah dalam 1 sampai 3 menit. Tekan Ctrl+F5 untuk memuat ulang tanpa cache.
 
 ## F. Mengganti kata sandi atau akun
-Kata sandi tersimpan sebagai hash, jadi tidak bisa diubah langsung di teks. Minta pembuatnya menghasilkan ulang `index.html` dengan kata sandi baru.
+Jalankan di terminal VS Code (butuh Node.js):
+```
+node tools/ganti-sandi.mjs <username> <sandi-baru> <sandi-lama>
+```
+Skrip memperbarui `assets/auth.js` dan `assets/data-cadangan.enc.js`. Lalu `git add .`, `git commit -m "Ganti sandi"`, `git push`.
 
 ## G. Jika bermasalah
 | Masalah | Solusi |
@@ -103,8 +107,11 @@ Tab `LP3H_Data` (11.451 baris) dan `LPH_Persuratan` (514 baris) belum terisi oto
 pusat-data-arsip/
 ├── index.html
 ├── assets/
-│   ├── data-cadangan.js
+│   ├── auth.js
+│   ├── data-cadangan.enc.js
+│   ├── logo.png
 │   └── template-kop.js
+├── tools/ganti-sandi.mjs
 ├── Template_KOP_Surat.docx
 ├── Code.gs
 ├── 404.html
