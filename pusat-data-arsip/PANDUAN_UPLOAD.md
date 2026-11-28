@@ -60,3 +60,56 @@ Kata sandi tersimpan sebagai hash, jadi tidak bisa diubah langsung di teks. Mint
 | Halaman 404 | Pastikan Pages aktif dan `index.html` ada di root, bukan di dalam subfolder |
 | Data tampil "Data cadangan" | Spreadsheet belum dibagikan publik, lihat README |
 | Tombol unduh surat gagal | Periksa koneksi internet lalu muat ulang |
+
+---
+
+# H. Mengaktifkan simpan ke Google Sheets dan unggah file ke Drive (Apps Script)
+
+Tanpa langkah ini, tombol Tambah, Edit, Hapus, dan Unggah tetap berfungsi tetapi hanya tersimpan di browser pengguna itu (mode lokal). Agar semua orang melihat perubahan yang sama dan data masuk ke Google Sheets:
+
+1. Buka Google Sheets arsip Anda, klik **Ekstensi → Apps Script**.
+2. Hapus kode bawaan, tempel seluruh isi file `Code.gs`.
+3. Ubah baris `const TOKEN = 'pushal-2026';` menjadi token rahasia pilihan Anda.
+4. Klik **Simpan** (ikon disket).
+5. Klik **Terapkan → Deployment baru**, ikon roda gigi pilih **Aplikasi web**.
+   - Jalankan sebagai: **Saya**
+   - Yang memiliki akses: **Siapa saja**
+6. Klik **Terapkan**, setujui izin (Lanjutan → Buka proyek → Izinkan). Salin **URL aplikasi web** (berakhiran `/exec`).
+7. Buka dashboard, login, masuk menu **Pengaturan**:
+   - isi **URL Web App** dengan URL tadi,
+   - isi **Token rahasia** sama dengan di Code.gs,
+   - klik **Simpan pengaturan**, lalu **Tes koneksi**.
+8. Pengaturan ini tersimpan per browser. Ulangi di komputer lain, atau isi nilai bawaannya di `index.html` pada baris `const CFG=`.
+
+Catatan:
+- File yang diunggah masuk ke folder Google Drive **Arsip Pusat Halal - Berkas** dan tautannya otomatis ditulis ke kolom Link pada baris tersebut.
+- Menghapus file di dashboard hanya mengosongkan tautan; file di Drive tidak ikut terhapus.
+- Setelah mengubah Code.gs, buat **Deployment baru** (atau Kelola deployment → Edit → Versi baru) agar perubahan berlaku.
+- Siapa pun yang tahu URL dan token bisa mengubah data, jadi jaga kerahasiaan token.
+
+---
+
+# I. Melengkapi dua tab besar di Google Sheets
+
+Tab `LP3H_Data` (11.451 baris) dan `LPH_Persuratan` (514 baris) belum terisi otomatis. Cara mengisinya tanpa menimpa tab lain:
+1. Unggah `New_Dashboard_Pushal.xlsx` ke Google Drive, lalu buka dengan Google Sheets.
+2. Klik kanan tab `LP3H_Data` → **Salin ke → Spreadsheet yang ada** → pilih spreadsheet arsip Anda.
+3. Ulangi untuk `LPH_Persuratan`.
+4. Di spreadsheet arsip, ubah nama tab hasil salinan dengan menghapus kata "Copy of" agar sama persis.
+5. Jangan memakai File → Impor dengan opsi "Ganti spreadsheet", karena akan menghapus tab yang sudah ada.
+
+# J. Struktur folder yang diunggah ke GitHub
+```
+pusat-data-arsip/
+├── index.html
+├── assets/
+│   ├── data-cadangan.js
+│   └── template-kop.js
+├── Template_KOP_Surat.docx
+├── Code.gs
+├── 404.html
+├── .nojekyll
+├── .gitignore
+├── README.md
+└── PANDUAN_UPLOAD.md
+```

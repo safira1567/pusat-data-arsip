@@ -1,24 +1,28 @@
 # Pusat Data Arsip – Pusat Halal Universitas Airlangga
 
-Dashboard arsip berbasis HTML tunggal. Data dibaca dari Google Sheets, dilengkapi login, tabel arsip, dan pembuat surat resmi (.docx) memakai template kop Pusat Halal.
+Dashboard arsip berbasis HTML statis (tanpa server). Data dibaca dari Google Sheets, dengan login, tabel arsip, tambah/edit/hapus/unggah file, pencarian global, dan pembuat surat resmi (.docx) memakai kop Pusat Halal.
 
-## Isi folder
+## Struktur folder
 | File | Fungsi |
 |---|---|
-| `index.html` | Aplikasi utama (semua kode, data cadangan, dan template surat sudah tertanam) |
-| `Template_KOP_Surat.docx` | Salinan template kop surat asli (arsip, tidak dibaca aplikasi) |
-| `404.html` | Mengarahkan alamat yang salah kembali ke halaman utama |
-| `.nojekyll` | Menyuruh GitHub Pages menyajikan file apa adanya |
-| `.gitignore` | Daftar file yang tidak ikut diunggah |
+| `index.html` | Aplikasi utama (HTML, CSS, dan JavaScript, mudah dibaca dan diedit) |
+| `assets/data-cadangan.js` | Data cadangan dari xlsx, dipakai bila Google Sheets belum bisa dibaca |
+| `assets/template-kop.js` | Template kop surat (.docx) dalam format base64 |
+| `Template_KOP_Surat.docx` | Salinan template asli (arsip, tidak dibaca aplikasi) |
+| `Code.gs` | Backend Google Apps Script: simpan ke Sheets dan unggah ke Drive |
+| `404.html` | Mengarahkan alamat yang salah ke halaman utama |
+| `.nojekyll`, `.gitignore` | Pengaturan GitHub Pages dan Git |
+| `PANDUAN_UPLOAD.md` | Panduan upload dan pemasangan lengkap |
+
+Seluruh folder, termasuk `assets/`, harus ikut diunggah ke GitHub.
 
 ## Akun login awal
-- Pengguna: `admin`
-- Kata sandi: `pushal2026`
+Pengguna `admin`, kata sandi `pushal2026`.
 
-## Menghubungkan Google Sheets
-Buka spreadsheet, klik **Bagikan**, ubah akses umum menjadi **Siapa saja yang memiliki link: Pelihat**. Lalu di dashboard tekan **Segarkan**.
-ID spreadsheet ada di `index.html` pada baris `const CFG={id:'...'}`.
-Nama tab di Google Sheets harus sama persis dengan nama sheet di file xlsx.
+## Sumber data
+Spreadsheet: `1z2V66UgLlOMbXH7MSnKtSY6LP72c6MTVhGw1eY1LCDk` (DB E-ARSIP Pusat Halal UNAIR).
+Agar terbaca langsung: Bagikan, akses umum **Siapa saja yang memiliki link: Pelihat**, lalu tekan **Segarkan** di dashboard.
+Nama tab harus sama persis dengan yang ada di `index.html` (konstanta `DIV` dan `ORG`).
 
 ## Catatan keamanan
-Login hanya pembatas tampilan karena situs ini statis. Jangan menaruh data rahasia di spreadsheet yang dibagikan publik.
+Login hanya pembatas tampilan karena situs statis. Jangan menaruh data rahasia di spreadsheet yang dibagikan publik, dan ganti token di `Code.gs`.
