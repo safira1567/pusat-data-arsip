@@ -153,7 +153,7 @@ html{-webkit-text-size-adjust:100%}img{max-width:100%}.card,.form,.stat{min-widt
 
 <script>
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){toast('Penyimpanan browser penuh')}}};
-const CFG={id:'1z2V66UgLlOMbXH7MSnKtSY6LP72c6MTVhGw1eY1LCDk'},SHEET_URL='https://docs.google.com/spreadsheets/d/1z2V66UgLlOMbXH7MSnKtSY6LP72c6MTVhGw1eY1LCDk/edit';
+const CFG={id:'1T8tCIZgkJepqbEFH8n8xFjviI8TFfwY9uYuPNd-4-dc'},SHEET_URL='https://docs.google.com/spreadsheets/d/1T8tCIZgkJepqbEFH8n8xFjviI8TFfwY9uYuPNd-4-dc/edit';
 let SNAP={}; // data cadangan: dibuka dari assets/data-cadangan.enc.js setelah login
 const TPL=window.__TPL||''; // template kop surat (assets/template-kop.js)
 const DIV=[['Branding','Branding','Arsip divisi'],['Jurnal','Jurnal','Arsip divisi'],['Pengmas','Pengmas','Arsip divisi'],['EO','EO','Arsip divisi'],['Konsultasi','Konsultasi','Arsip divisi'],['Pusat Halal Umum','Pusat Halal Umum','Arsip divisi']];
@@ -189,12 +189,13 @@ function norm(rows){rows=rows.map(r=>r.map(x=>String(x??'').trim()));let hi=0,be
 const head=rows[hi]||[],keep=head.map((h,i)=>h?i:-1).filter(i=>i>=0),body=[];
 rows.forEach((r,i)=>{if(i>hi&&r.filter(Boolean).length>=2){const a=keep.map(k=>r[k]||'');a._r=i+1;body.push(a)}});
 return{head:keep.map(i=>head[i]),body}}
-const why={},FIRST_TAB='Branding'; // tab pertama di spreadsheet: Google mengembalikan tab ini untuk nama yang tidak ada, jadi perlu dibedakan
+const USE_SNAP=false; // data cadangan berasal dari spreadsheet lama, tidak ditampilkan untuk spreadsheet baru
+const why={},FIRST_TAB=''; // isi nama tab pertama spreadsheet bila ada tab yang salah dianggap tidak ditemukan; // tab pertama di spreadsheet: Google mengembalikan tab ini untuk nama yang tidak ada, jadi perlu dibedakan
 async function load(name,force){if(cache[name]&&!force)return cache[name];let rows=null,s='live';
  try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),45000);
   const r=await fetch(`https://docs.google.com/spreadsheets/d/${CFG.id}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}`,{signal:ctl.signal});const t=await r.text();clearTimeout(to);
   if(!r.ok||/^\s*</.test(t)){why[name]='tidak boleh dibaca (cek Bagikan)';throw 0}const f=await fb();if(f&&t===f&&name!==FIRST_TAB){why[name]='tab tidak ditemukan';throw 0}rows=parseCSV(t);why[name]=''}
- catch(e){if(e&&e.name==='AbortError')why[name]='waktu habis';else if(!why[name])why[name]='gagal dimuat';rows=SNAP[name]||null;s=rows?'snap':'none'}
+ catch(e){if(e&&e.name==='AbortError')why[name]='waktu habis';else if(!why[name])why[name]='gagal dimuat';rows=USE_SNAP?(SNAP[name]||null):null;s=rows?'snap':'none'}
  src[name]=s;return cache[name]=rows?norm(rows):{head:[],body:[],missing:true}}
 async function loadAll(force){await Promise.all(ALL.map(n=>load(n,force)));ts=new Date()}
 const cnt=n=>cache[n]?cache[n].body.length:null;
@@ -240,13 +241,13 @@ function sheetTag(n){const c=cnt(n);return c===null||cache[n].missing?['Belum ad
 const IC={a:'<svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg>',b:'<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>',c:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>',d:'<svg viewBox="0 0 24 24"><path d="M12 8v5M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>'};
 async function viewDash(){document.body.classList.add('home');const v=$('#view');v.innerHTML='<div class="empty">Memuat data arsip…</div>';await loadAll(false);buildSide();
  const total=ALL.reduce((a,n)=>a+(cnt(n)||0),0),found=ALL.filter(n=>!cache[n].missing),empty=found.filter(n=>cnt(n)===0).length,miss=ALL.length-found.length,live=found.filter(n=>src[n]==='live'),sn=found.filter(n=>src[n]==='snap');
- const noteH=!sn.length?'':!live.length?`<div class="note"><b>Mode data cadangan.</b> Spreadsheet belum bisa dibaca langsung. Di Google Sheets, klik Bagikan lalu ubah akses umum menjadi "Siapa saja yang memiliki link: Pelihat", kemudian tekan Segarkan.</div>`:`<div class="note"><b>${live.length} sheet terbaca langsung dari spreadsheet.</b> ${sn.length} sheet memakai data cadangan karena tab-nya belum ada di spreadsheet atau namanya berbeda: <i>${sn.map(n=>esc(n.replace(/_/g,' · '))+' ('+esc(why[n]||'?')+')').join(', ')}</i>. Pastikan nama tab sama persis dan spreadsheet dibagikan, lalu tekan Segarkan.</div>`;
+ const bad=ALL.filter(n=>src[n]!=='live'),noteH=!bad.length?'':!live.length?`<div class="note"><b>Belum ada sheet yang terbaca.</b> Di Google Sheets klik Bagikan, ubah akses umum menjadi "Siapa saja yang memiliki link: Pelihat", lalu tekan Segarkan. Pastikan juga nama tab sama persis dengan yang dipakai dashboard.</div>`:`<div class="note"><b>${live.length} sheet terbaca langsung.</b> ${bad.length} belum terbaca: <i>${bad.map(n=>esc(n.replace(/_/g,' · '))+' ('+esc(why[n]||'?')+')').join(', ')}</i>. Pastikan nama tab sama persis, lalu tekan Segarkan.</div>`;
  v.innerHTML=`<section class="hero"><div class="wrap hero-in"><div><div class="eyebrow"><i></i>Arsip digital</div><p class="kick">PUSAT HALAL UNIVERSITAS AIRLANGGA</p>
   <h2>MENJAMIN <em>KEHALALAN,</em> MEMASTIKAN KEBAIKAN.</h2><p class="lead">Semua arsip Pusat Halal dikelompokkan per divisi dan lembaga, terhubung langsung ke Google Sheets Anda. Cari arsip, buka berkas, dan buat surat resmi dari satu tempat.</p>
   <div class="cta"><a class="btn gold" href="#/surat">Buat surat resmi</a><a class="btn outline" href="${SHEET_URL}" target="_blank" rel="noopener">Buka Google Sheets</a></div></div>
   <div class="orbit"><span class="o2"></span><span class="d1"></span><span class="d2"></span><div class="core"><b data-n="${total}">0</b><small>total arsip</small></div></div></div></section>
  <div class="wrap dash">${noteH}
- <div class="stats">${[[DIV.length+ORG.length,'Divisi dan lembaga','#e6eefb','#143f7e',IC.a],[live.length,'Sheet terbaca langsung','#dcfce7','#166534',IC.b],[empty,'Sheet masih kosong','#fff4d6','#8a5a00',IC.c],[miss+sn.length,'Belum terbaca langsung','#fde8e8','#b42318',IC.d]].map(s=>`<div class="stat"><div class="ico" style="background:${s[2]};color:${s[3]}">${s[4]}</div><div><b data-n="${s[0]}">0</b><small>${s[1]}</small></div></div>`).join('')}</div>
+ <div class="stats">${[[DIV.length+ORG.length,'Divisi dan lembaga','#e6eefb','#143f7e',IC.a],[live.length,'Sheet terbaca langsung','#dcfce7','#166534',IC.b],[empty,'Sheet masih kosong','#fff4d6','#8a5a00',IC.c],[bad.length,'Belum terbaca langsung','#fde8e8','#b42318',IC.d]].map(s=>`<div class="stat"><div class="ico" style="background:${s[2]};color:${s[3]}">${s[4]}</div><div><b data-n="${s[0]}">0</b><small>${s[1]}</small></div></div>`).join('')}</div>
  <div class="sec"><h4>Arsip per divisi</h4><small>Klik kartu untuk membuka</small></div>
  <div class="grid">${DIV.map((d,i)=>{const t=sheetTag(d[1]);return cardHTML('#/s/'+encodeURIComponent(d[1]),d[0],d[2],t[0],t[1],cnt(d[1])||0,'arsip',i)}).join('')}</div>
  <div class="sec"><h4>Lembaga dan dokumen</h4><small>Beberapa sub-arsip dalam satu folder</small></div>

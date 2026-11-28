@@ -29,9 +29,9 @@ node tools/ganti-sandi.mjs <username> <sandi-baru> <sandi-lama>
 Lalu `git add . && git commit -m "Ganti sandi" && git push`. Simpan file `data-cadangan.ASLI.js` (tidak diunggah, ada di `.gitignore`) di komputer sendiri.
 
 ## Sumber data
-Spreadsheet: `1z2V66UgLlOMbXH7MSnKtSY6LP72c6MTVhGw1eY1LCDk` (DB E-ARSIP Pusat Halal UNAIR).
+Spreadsheet: `1T8tCIZgkJepqbEFH8n8xFjviI8TFfwY9uYuPNd-4-dc`.
 Agar terbaca langsung: Bagikan, akses umum **Siapa saja yang memiliki link: Pelihat**, lalu tekan **Segarkan** di dashboard.
-Nama tab harus sama persis dengan yang ada di `index.html` (konstanta `DIV` dan `ORG`).
+Nama tab harus sama persis dengan yang ada di `index.html` (konstanta `DIV` dan `ORG`). Data cadangan lama tidak dipakai (`USE_SNAP=false`).
 
 ## Catatan keamanan
 Situs ini statis, jadi login dijalankan di browser. Data cadangan terenkripsi, tetapi spreadsheet yang dibagikan publik (Siapa saja dengan link) tetap bisa dibaca siapa pun yang tahu ID-nya. Jangan menaruh data rahasia di spreadsheet yang dibagikan publik, dan ganti token di `Code.gs`.
