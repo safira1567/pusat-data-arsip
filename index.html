@@ -190,7 +190,7 @@ const head=rows[hi]||[],keep=head.map((h,i)=>h?i:-1).filter(i=>i>=0),body=[];
 rows.forEach((r,i)=>{if(i>hi&&r.filter(Boolean).length>=2){const a=keep.map(k=>r[k]||'');a._r=i+1;body.push(a)}});
 return{head:keep.map(i=>head[i]),body}}
 const USE_SNAP=false; // data cadangan berasal dari spreadsheet lama, tidak ditampilkan untuk spreadsheet baru
-const why={},FIRST_TAB=''; // isi nama tab pertama spreadsheet bila ada tab yang salah dianggap tidak ditemukan; // tab pertama di spreadsheet: Google mengembalikan tab ini untuk nama yang tidak ada, jadi perlu dibedakan
+const why={},FIRST_TAB='Branding'; // nama tab PERTAMA di spreadsheet. Google mengembalikan tab ini untuk nama tab yang tidak ada, jadi perlu dikecualikan. Ubah bila urutan tab berubah. // tab pertama di spreadsheet: Google mengembalikan tab ini untuk nama yang tidak ada, jadi perlu dibedakan
 async function load(name,force){if(cache[name]&&!force)return cache[name];let rows=null,s='live';
  try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),45000);
   const r=await fetch(`https://docs.google.com/spreadsheets/d/${CFG.id}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}`,{signal:ctl.signal});const t=await r.text();clearTimeout(to);
