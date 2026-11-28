@@ -52,10 +52,10 @@ em{font-style:normal;background:linear-gradient(90deg,var(--gold2),var(--gold));
 .tr{display:flex;align-items:center;gap:10px;flex:none}#gs{width:190px;padding:9px 14px;border-radius:99px;background:#f4f6fb}
 .ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--navy);transition:background .2s}.ib:hover{background:#f0f4fb}.ib svg{width:18px;height:18px}.burger{display:none}
 /* page bar + hero */
-.pagebar{background:radial-gradient(700px 260px at 90% 0,rgba(212,169,55,.18),transparent 60%),linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:34px 0 62px}
+.pagebar{background:radial-gradient(700px 260px at 90% 0,rgba(212,169,55,.18),transparent 60%),linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:34px 0 38px}
 .pagebar small{color:var(--gold2);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:11.5px}.pagebar h1{font-size:clamp(26px,3.2vw,38px);font-weight:800;margin-top:6px;letter-spacing:-.01em}
 body.home .pagebar{display:none}
-main{padding-bottom:56px;min-height:60vh}#view{width:min(1240px,100%);margin:0 auto;padding:0 28px}body:not(.home) #view{margin-top:-34px}
+main{padding-bottom:56px;min-height:60vh}#view{width:min(1240px,100%);margin:0 auto;padding:0 28px}body:not(.home) #view{margin-top:30px}
 body.home #view{width:100%;padding:0}
 .hero{background:radial-gradient(900px 520px at 80% 30%,rgba(212,169,55,.14),transparent 62%),linear-gradient(165deg,var(--navy),var(--navy3));color:#fff;padding:84px 0 120px;overflow:hidden}
 .hero-in{display:grid;grid-template-columns:1.35fr 1fr;gap:30px;align-items:center}
@@ -111,6 +111,13 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:26px 16px;bor
  #menu.open{display:flex}.dm,.dd.wide .dm{position:static;width:auto;box-shadow:none;border:0;padding:0 0 0 12px;min-width:0;animation:none}.dd.wide .dm{padding:0 0 0 12px}.mega{grid-template-columns:1fr}.nl{padding:12px 8px}.nl:after{display:none}}
 @media(max-width:900px){.top-in{gap:8px}.tr{gap:6px}.brand b{font-size:14.5px}.brand img{width:40px;height:40px}.burger{margin-left:0}#login{grid-template-columns:1fr}.lhero{padding:40px 28px;min-height:300px}.hero-in{grid-template-columns:1fr}.orbit{width:260px}.hero{padding:56px 0 100px}.stats{grid-template-columns:1fr 1fr}.form,.mf{grid-template-columns:1fr}.wrap,#view,.top-in{padding-left:18px;padding-right:18px}.brand small{display:none}}
 @media(max-width:520px){.stats{grid-template-columns:1fr}}
+
+/* responsif tabel: kartu di layar kecil */
+@media(max-width:760px){.tw{max-height:none;overflow:visible;border:0;box-shadow:none;background:transparent}table.rt,table.rt tbody,table.rt tr,table.rt td{display:block;width:100%}table.rt thead{display:none}
+ table.rt tr{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:6px 14px;box-shadow:0 6px 18px rgba(11,42,91,.06)}table.rt tbody tr:nth-child(even){background:#fff}
+ table.rt td{max-width:none;border:0;border-bottom:1px dashed var(--line);padding:9px 0;display:grid;grid-template-columns:38% 1fr;gap:10px}table.rt td:last-child{border:0}
+ table.rt td:before{content:attr(data-l);font-weight:800;color:var(--navy);font-size:12px}.tools .inp{max-width:none;flex:1 1 100%}.tools .btn{flex:1}.sec{flex-wrap:wrap}.pg{justify-content:space-between}}
+html{-webkit-text-size-adjust:100%}img{max-width:100%}.card,.form,.stat{min-width:0}.inp{min-width:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -146,8 +153,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:26px 16px;bor
 
 <script>
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){toast('Penyimpanan browser penuh')}}};
-const CFG={id:LS.get('pd_id')||'1z2V66UgLlOMbXH7MSnKtSY6LP72c6MTVhGw1eY1LCDk',api:LS.get('pd_api')||'',token:LS.get('pd_tok')||''};
-const ovGet=()=>{try{return JSON.parse(LS.get('pd_ov')||'{}')}catch(e){return{}}},ovSet=o=>LS.set('pd_ov',JSON.stringify(o));
+const CFG={id:'1z2V66UgLlOMbXH7MSnKtSY6LP72c6MTVhGw1eY1LCDk'},SHEET_URL='https://docs.google.com/spreadsheets/d/1z2V66UgLlOMbXH7MSnKtSY6LP72c6MTVhGw1eY1LCDk/edit';
 let SNAP={}; // data cadangan: dibuka dari assets/data-cadangan.enc.js setelah login
 const TPL=window.__TPL||''; // template kop surat (assets/template-kop.js)
 const DIV=[['Branding','Branding','Arsip divisi'],['Jurnal','Jurnal','Arsip divisi'],['Pengmas','Pengmas','Arsip divisi'],['EO','EO','Arsip divisi'],['Konsultasi','Konsultasi','Arsip divisi'],['Pusat Halal Umum','Pusat Halal Umum','Arsip divisi']];
@@ -169,7 +175,7 @@ function applyCats(){DIV.length=0;DIV0.forEach(x=>DIV.push([...x]));ORG.length=0
 async function loadCats(){const list=[];
  try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),8000),r=await fetch(gv('_Kategori'),{signal:ctl.signal});clearTimeout(to);const t=await r.text(),f=await fb();
   if(r.ok&&!/^\s*</.test(t)&&t!==f)parseCSV(t).slice(1).forEach(r=>{const[g,n,sh,d,k]=r.map(x=>(x||'').trim());if(g&&n&&sh)list.push({grup:g,nama:n,sheet:sh,desc:d,cols:(k||'').split(/\s*[|;,]\s*/).filter(Boolean)})})}catch(e){}
- try{JSON.parse(LS.get('pd_cat')||'[]').forEach(c=>{if(!list.some(x=>x.sheet===c.sheet))list.push(c)})}catch(e){}
+ 
  CATS=list;applyCats()}
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ini=n=>n.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
@@ -183,7 +189,7 @@ function norm(rows){rows=rows.map(r=>r.map(x=>String(x??'').trim()));let hi=0,be
 const head=rows[hi]||[],keep=head.map((h,i)=>h?i:-1).filter(i=>i>=0),body=[];
 rows.forEach((r,i)=>{if(i>hi&&r.filter(Boolean).length>=2){const a=keep.map(k=>r[k]||'');a._r=i+1;body.push(a)}});
 return{head:keep.map(i=>head[i]),body}}
-async function load(name,force){if(cache[name]&&!force)return cache[name];let rows=null,s='live';const ov=!CFG.api&&ovGet()[name];if(ov){src[name]='local';return cache[name]={head:ov.head,body:ov.body.map((r,i)=>{const a=[...r];a._r=i+1;return a})}}
+async function load(name,force){if(cache[name]&&!force)return cache[name];let rows=null,s='live';
  
  try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),12000);
   const r=await fetch(`https://docs.google.com/spreadsheets/d/${CFG.id}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}`,{signal:ctl.signal});clearTimeout(to);
@@ -224,7 +230,7 @@ function buildSide(){const h=location.hash||'#/',sh=s=>'#/s/'+encodeURIComponent
  $('#menu').innerHTML=`<a class="nl${h==='#/'||h==='#'?' on':''}" href="#/">Beranda</a>`
  +dd('Divisi',DIV.map(d=>`<a href="${sh(d[1])}"><span>${esc(d[0])}</span><small>${cnt(d[1])!==null?cnt(d[1]):''}</small></a>`).join(''))
  +dd('Lembaga &amp; Dokumen',`<div class="mega">${ORG.map(o=>`<div><h6>${esc(o.n)}</h6>${o.s.map(s=>`<a href="${sh(s[1])}"><span>${esc(s[0])}</span><small>${cnt(s[1])!==null?cnt(s[1]):''}</small></a>`).join('')}<a class="all" href="#/g/${o.k}">Ringkasan ${esc(o.n)} →</a></div>`).join('')}</div>`,'wide')
- +`<a class="nl${h==='#/surat'?' on':''}" href="#/surat">Buat Surat</a>`+dd('Kelola',`<a href="#/kat"><span>Kelola kategori</span></a><a href="#/atur"><span>Pengaturan data</span></a>`);
+ +`<a class="nl${h==='#/surat'?' on':''}" href="#/surat">Buat Surat</a>`+`<a class="nl${h==='#/atur'?' on':''}" href="#/atur">Sumber Data</a>`;
  $('#menu').classList.remove('open')}
 /* ---------- views ---------- */
 function countUp(el,to){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!to){el.textContent=to.toLocaleString('id-ID');return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('id-ID');if(k<1)requestAnimationFrame(f)})(t0)}
@@ -234,8 +240,8 @@ const IC={a:'<svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d=
 async function viewDash(){document.body.classList.add('home');const v=$('#view');v.innerHTML='<div class="empty">Memuat data arsip…</div>';await loadAll(false);buildSide();
  const total=ALL.reduce((a,n)=>a+(cnt(n)||0),0),found=ALL.filter(n=>!cache[n].missing),empty=found.filter(n=>cnt(n)===0).length,miss=ALL.length-found.length,snap=found.some(n=>src[n]==='snap');
  v.innerHTML=`<section class="hero"><div class="wrap hero-in"><div><div class="eyebrow"><i></i>Arsip digital</div><p class="kick">PUSAT HALAL UNIVERSITAS AIRLANGGA</p>
-  <h2>MENJAMIN <em>KEHALALAN,</em> MEMASTIKAN KEBAIKAN.</h2><p class="lead">Semua arsip Pusat Halal dikelompokkan per divisi dan lembaga, terhubung langsung ke Google Sheets. Cari, tambah, unggah berkas, dan buat surat resmi dari satu tempat.</p>
-  <div class="cta"><a class="btn gold" href="#/surat">Buat surat resmi</a><a class="btn outline" href="#/kat">Kelola kategori</a></div></div>
+  <h2>MENJAMIN <em>KEHALALAN,</em> MEMASTIKAN KEBAIKAN.</h2><p class="lead">Semua arsip Pusat Halal dikelompokkan per divisi dan lembaga, terhubung langsung ke Google Sheets Anda. Cari arsip, buka berkas, dan buat surat resmi dari satu tempat.</p>
+  <div class="cta"><a class="btn gold" href="#/surat">Buat surat resmi</a><a class="btn outline" href="${SHEET_URL}" target="_blank" rel="noopener">Buka Google Sheets</a></div></div>
   <div class="orbit"><span class="o2"></span><span class="d1"></span><span class="d2"></span><div class="core"><b data-n="${total}">0</b><small>total arsip</small></div></div></div></section>
  <div class="wrap dash">${snap?`<div class="note"><b>Mode data cadangan.</b> Spreadsheet belum bisa dibaca langsung. Di Google Sheets, klik Bagikan lalu ubah akses umum menjadi "Siapa saja yang memiliki link: Pelihat", kemudian tekan Segarkan.</div>`:''}
  <div class="stats">${[[DIV.length+ORG.length,'Divisi dan lembaga','#e6eefb','#143f7e',IC.a],[found.length,'Sheet terhubung','#dcfce7','#166534',IC.b],[empty,'Sheet masih kosong','#fff4d6','#8a5a00',IC.c],[miss,'Sheet belum ditemukan','#fde8e8','#b42318',IC.d]].map(s=>`<div class="stat"><div class="ico" style="background:${s[2]};color:${s[3]}">${s[4]}</div><div><b data-n="${s[0]}">0</b><small>${s[1]}</small></div></div>`).join('')}</div>
@@ -253,79 +259,29 @@ async function viewSheet(name){if(!ALL.includes(name))return viewDash();const v=
  if(T.name!==name)Object.assign(T,{q:'',col:-1,dir:1,page:0,name});
  if(d.missing){v.innerHTML=`<div class="card empty"><b>Sheet "${esc(name)}" belum ditemukan.</b><br>Pastikan nama tab di Google Sheets sama persis, lalu tekan Segarkan.</div>`;return}
  v.innerHTML=`${src[name]==='snap'?'<div class="note">Menampilkan data cadangan. Bagikan spreadsheet sebagai "Siapa saja dengan link: Pelihat" agar data tampil langsung.</div>':''}
- ${CFG.api?'':'<div class="note">Mode lokal: tambah, edit, hapus, dan unggah hanya tersimpan di browser ini. Hubungkan Apps Script di menu Pengaturan agar masuk ke Google Sheets.</div>'}
- <div class="tools"><input class="inp" id="q" placeholder="Cari di ${d.body.length} arsip…" value="${esc(T.q)}"><button class="btn gold" id="add">Tambah arsip</button><button class="btn ghost" id="csv">Unduh CSV</button></div><div id="tb"></div>`;
+ 
+ <div class="tools"><input class="inp" id="q" placeholder="Cari di ${d.body.length} arsip…" value="${esc(T.q)}"><a class="btn gold" href="${SHEET_URL}" target="_blank" rel="noopener">Edit di Google Sheets</a><button class="btn ghost" id="csv">Unduh CSV</button></div><div id="tb"></div>`;
  $('#q').oninput=e=>{T.q=e.target.value;T.page=0;drawTable(d);$('#q').focus()};
  $('#csv').onclick=()=>{const rows=[d.head,...filt(d)],t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
- $('#add').onclick=()=>openForm(name,0);drawTable(d)}
+ drawTable(d)}
 function filt(d){let r=d.body;const q=T.q.toLowerCase();if(q)r=r.filter(x=>x.some(c=>c.toLowerCase().includes(q)));if(T.col>=0)r=[...r].sort((a,b)=>T.dir*a[T.col].localeCompare(b[T.col],'id',{numeric:true}));return r}
 function cell(c){if(/^data:/i.test(c))return`<a href="${esc(c)}" download="berkas">Unduh file</a>`;if(/^https?:\/\//i.test(c))return`<a href="${esc(c)}" target="_blank" rel="noopener">Buka tautan</a>`;return`<div class="cl">${esc(c)}</div>`}
 function drawTable(d){const r=filt(d),P=25,pages=Math.max(1,Math.ceil(r.length/P));T.page=Math.min(T.page,pages-1);const rows=r.slice(T.page*P,T.page*P+P);
- $('#tb').innerHTML=r.length?`<div class="card tw"><table><thead><tr><th>#</th>${d.head.map((h,i)=>`<th data-c="${i}">${esc(h)}${T.col===i?(T.dir>0?' ▲':' ▼'):''}</th>`).join('')}<th>Aksi</th></tr></thead><tbody>${rows.map((x,j)=>`<tr><td>${T.page*P+j+1}</td>${x.map(c=>`<td>${cell(c)}</td>`).join('')}<td class="act"><button class="btn ghost sm" data-a="e" data-r="${x._r}">Edit</button>${lk(d)>=0?`<button class="btn ghost sm" data-a="u" data-r="${x._r}">Unggah</button>`:''}<button class="btn ghost sm del" data-a="x" data-r="${x._r}">Hapus</button></td></tr>`).join('')}</tbody></table></div>
+ $('#tb').innerHTML=r.length?`<div class="card tw"><table class="rt"><thead><tr><th>#</th>${d.head.map((h,i)=>`<th data-c="${i}">${esc(h)}${T.col===i?(T.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map((x,j)=>`<tr><td data-l="No">${T.page*P+j+1}</td>${x.map((c,k)=>`<td data-l="${esc(d.head[k])}">${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
  <div class="pg"><span>${r.length} arsip</span><button class="btn ghost" id="pv" ${T.page?'':'disabled'}>Sebelumnya</button><span>${T.page+1} / ${pages}</span><button class="btn ghost" id="nx" ${T.page<pages-1?'':'disabled'}>Berikutnya</button></div>`:'<div class="card empty">Belum ada arsip yang cocok. Isi data di Google Sheets atau ubah kata pencarian.</div>';
  document.querySelectorAll('th[data-c]').forEach(h=>h.onclick=()=>{const c=+h.dataset.c;T.dir=T.col===c?-T.dir:1;T.col=c;drawTable(d)});
- $('#tb').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const r=+b.dataset.r,a=b.dataset.a;if(a==='e')openForm(T.name,r);else if(a==='u')quickUp(T.name,r);else askDel(T.name,r)};const pv=$('#pv'),nx=$('#nx');if(pv)pv.onclick=()=>{T.page--;drawTable(d)};if(nx)nx.onclick=()=>{T.page++;drawTable(d)}}
-/* ---------- crud ---------- */
-const api=async p=>{const r=await fetch(CFG.api,{method:'POST',body:JSON.stringify({...p,token:CFG.token})});const j=await r.json();if(!j.ok)throw new Error(j.error||'Permintaan ditolak');return j};
-const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(new Error('File tidak terbaca'));r.readAsDataURL(f)});
-const lk=d=>{let i=d.head.findIndex(h=>/(^|\s)link(\s|$)/i.test(h));return i<0?d.head.findIndex(h=>/file|berkas|scan|bukti/i.test(h)):i};
-const autoKode=(n,d)=>n.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()+'-'+String(d.body.length+1).padStart(3,'0');
-const lcl=n=>{const d=cache[n],o=ovGet();o[n]={head:d.head,body:d.body.map(r=>[...r])};ovSet(o);src[n]='local'};
-async function saveRow(n,rid,vals){const d=cache[n],obj={};d.head.forEach((h,i)=>obj[h]=vals[i]);
- if(CFG.api){await api({action:rid?'edit':'add',sheet:n,row:rid,data:obj});await load(n,true)}
- else{const a=[...vals];if(rid){const i=d.body.findIndex(r=>r._r===rid);a._r=rid;d.body[i]=a}else{a._r=d.body.length+1;d.body.push(a)}lcl(n)}}
-async function delRow(n,rid){if(CFG.api){await api({action:'delete',sheet:n,row:rid});await load(n,true)}else{const d=cache[n];d.body=d.body.filter(r=>r._r!==rid);lcl(n);d.body.forEach((r,i)=>r._r=i+1)}}
-async function upFile(n,f){if(CFG.api){if(f.size>9e6)throw new Error('Ukuran file maksimal 9 MB');const b=await b64(f);return(await api({action:'upload',sheet:n,name:f.name,mime:f.type||'application/octet-stream',b64:b.split(',')[1]})).url}
- if(f.size>7e5)throw new Error('Mode lokal hanya menerima file di bawah 700 KB. Hubungkan Apps Script di menu Pengaturan untuk file besar.');return b64(f)}
-function modal(h){const m=$('#modal');m.innerHTML='<div class="mb" role="dialog" aria-modal="true">'+h+'</div>';m.hidden=false;m.onclick=e=>{if(e.target===m)closeM()}}
-const closeM=()=>{$('#modal').hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
-function openForm(n,rid){const d=cache[n],row=rid?d.body.find(r=>r._r===rid):null,L=lk(d);
- modal(`<h3>${rid?'Edit arsip':'Tambah arsip'}</h3><div class="mf">${d.head.map((h,i)=>{const v=row?row[i]:(/^kode arsip/i.test(h)?autoKode(n,d):''),long=/keterangan|uraian|isi|alamat|perihal|agenda/i.test(h);
- return`<div class="fld ${long||i===L?'w':''}"><span>${esc(h)}</span>${long?`<textarea class="inp" data-i="${i}">${esc(v)}</textarea>`:`<input class="inp" data-i="${i}" value="${esc(v)}">`}${i===L?'<div class="lrow"><label class="btn ghost sm">Unggah file<input type="file" id="mfile" hidden></label><button type="button" class="btn ghost sm del" id="mclr">Hapus file</button><small id="mfn"></small></div>':''}</div>`}).join('')}</div><div class="ma"><button class="btn ghost" id="mc">Batal</button><button class="btn gold" id="ms">Simpan</button></div>`);
- const g=i=>document.querySelector('#modal [data-i="'+i+'"]');
- if(L>=0){$('#mfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#mfn').textContent='Mengunggah…';try{g(L).value=await upFile(n,f);$('#mfn').textContent=f.name}catch(x){$('#mfn').textContent='';toast(x.message)}};$('#mclr').onclick=()=>{g(L).value='';$('#mfn').textContent='File dikosongkan, tekan Simpan'}}
- $('#mc').onclick=closeM;$('#ms').onclick=async()=>{const vals=d.head.map((h,i)=>g(i).value.trim());if(vals.filter(Boolean).length<2){toast('Isi minimal dua kolom');return}
-  const b=$('#ms');b.disabled=true;b.textContent='Menyimpan…';try{await saveRow(n,rid,vals);closeM();toast(rid?'Arsip diperbarui':'Arsip ditambahkan');viewSheet(n)}catch(x){toast('Gagal menyimpan: '+x.message);b.disabled=false;b.textContent='Simpan'}}}
-function askDel(n,rid){modal(`<h3>Hapus arsip?</h3><p style="color:var(--mut);margin:0 0 18px">Baris ini akan dihapus dari ${CFG.api?'Google Sheets':'browser ini'}. Tindakan ini tidak bisa dibatalkan.</p><div class="ma"><button class="btn ghost" id="mc">Batal</button><button class="btn" id="md" style="background:var(--bad)">Hapus</button></div>`);
- $('#mc').onclick=closeM;$('#md').onclick=async()=>{try{await delRow(n,rid);closeM();toast('Arsip dihapus');viewSheet(n)}catch(x){toast('Gagal menghapus: '+x.message)}}}
-function quickUp(n,rid){const d=cache[n],L=lk(d),row=d.body.find(r=>r._r===rid),i=document.createElement('input');i.type='file';
- i.onchange=async()=>{const f=i.files[0];if(!f)return;toast('Mengunggah '+f.name+'…');try{const u=await upFile(n,f),v=[...row];v[L]=u;await saveRow(n,rid,v);toast('File tersimpan');viewSheet(n)}catch(x){toast(x.message)}};i.click()}
+ const pv=$('#pv'),nx=$('#nx');if(pv)pv.onclick=()=>{T.page--;drawTable(d)};if(nx)nx.onclick=()=>{T.page++;drawTable(d)}}
 async function viewCari(q){$('#ttl').textContent='Hasil pencarian';const v=$('#view');v.innerHTML='<div class="empty">Mencari…</div>';await loadAll(false);const k=q.toLowerCase();let out='',n=0;
  ALL.forEach(s=>{const d=cache[s];if(!d||d.missing)return;const m=d.body.filter(r=>r.some(c=>c.toLowerCase().includes(k)));if(!m.length)return;n+=m.length;
   out+=`<div class="sec"><h4>${esc(s.replace(/_/g,' · '))}</h4><small>${m.length} cocok</small></div><div class="card tw" style="margin-bottom:8px;max-height:none"><table><tbody>${m.slice(0,5).map(r=>`<tr>${r.slice(0,5).map(c=>`<td>${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p style="margin-bottom:18px"><a href="#/s/${encodeURIComponent(s)}">Buka sheet lengkap</a></p>`});
  v.innerHTML=`<div class="sec"><h4>"${esc(q)}"</h4><small>${n} hasil</small></div>`+(out||'<div class="card empty">Tidak ada arsip yang cocok. Coba kata kunci lain.</div>')}
-function viewAtur(){$('#ttl').textContent='Pengaturan';const f=(id,l,v,ph='')=>`<label class="fld w"><span>${l}</span><input class="inp" id="${id}" value="${esc(v)}" placeholder="${ph}"></label>`;
- $('#view').innerHTML=`<div class="sec"><h4>Pengaturan sumber data</h4><small>Status: ${CFG.api?'terhubung ke Apps Script':'mode lokal'}</small></div><div class="card form">${f('a_id','ID Google Spreadsheet',CFG.id)}${f('a_api','URL Web App Apps Script (agar tersimpan ke Google Sheets dan file masuk Drive)',CFG.api,'https://script.google.com/macros/s/.../exec')}${f('a_tok','Token rahasia (harus sama dengan di Code.gs)',CFG.token)}
- <div class="w" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn gold" id="a_ok">Simpan pengaturan</button><button class="btn ghost" id="a_test">Tes koneksi</button><button class="btn ghost del" id="a_rs">Hapus perubahan lokal</button></div></div>`;
- const rd=()=>{CFG.id=$('#a_id').value.trim();CFG.api=$('#a_api').value.trim();CFG.token=$('#a_tok').value.trim()};
- $('#a_ok').onclick=()=>{rd();LS.set('pd_id',CFG.id);LS.set('pd_api',CFG.api);LS.set('pd_tok',CFG.token);Object.keys(cache).forEach(k=>delete cache[k]);toast('Pengaturan disimpan');viewAtur()};
- $('#a_test').onclick=async()=>{rd();if(!CFG.api)return toast('Isi URL Apps Script dulu');try{await api({action:'ping'});toast('Koneksi berhasil')}catch(x){toast('Koneksi gagal: '+x.message)}};
- $('#a_rs').onclick=()=>{try{localStorage.removeItem('pd_ov')}catch(e){}Object.keys(cache).forEach(k=>delete cache[k]);toast('Perubahan lokal dihapus')}}
-/* ---------- kelola kategori ---------- */
-const san=t=>t.replace(/[\[\]*?:\/\\]/g,'').trim().slice(0,90);
-async function addCat(c){if(ALL.includes(c.sheet))throw new Error('Nama sheet "'+c.sheet+'" sudah dipakai');
- if(CFG.api)await api({action:'addCategory',sheet:c.sheet,cols:c.cols,meta:[c.grup,c.nama,c.sheet,c.desc||'',c.cols.join(' | ')]});
- else{const o=ovGet();o[c.sheet]={head:c.cols,body:[]};ovSet(o)}
- let l=[];try{l=JSON.parse(LS.get('pd_cat')||'[]')}catch(e){}l.push(c);LS.set('pd_cat',JSON.stringify(l));delete cache[c.sheet];await loadCats();buildSide()}
-async function delCat(sh){if(CFG.api)await api({action:'delCategory',sheet:sh});let l=[];try{l=JSON.parse(LS.get('pd_cat')||'[]')}catch(e){}LS.set('pd_cat',JSON.stringify(l.filter(x=>x.sheet!==sh)));await loadCats();buildSide()}
-function viewKat(){$('#ttl').textContent='Kelola kategori';const grp=['Divisi',...ORG0.map(o=>o.n)];
- $('#view').innerHTML=`<div class="sec"><h4>Tambah kategori atau folder</h4><small>Menu baru langsung muncul di sidebar</small></div><div class="card form">
- <label class="fld"><span>Letakkan di</span><select class="inp" id="k_g">${grp.map(g=>`<option>${esc(g)}</option>`).join('')}<option value="__new">Folder baru…</option></select></label>
- <label class="fld" id="k_nw" hidden><span>Nama folder baru</span><input class="inp" id="k_gn" placeholder="mis. Kemitraan"></label>
- <label class="fld"><span>Nama kategori</span><input class="inp" id="k_n" placeholder="mis. Surat Perjanjian"></label>
- <label class="fld"><span>Nama tab sheet (otomatis, boleh diubah)</span><input class="inp" id="k_s"></label>
- <label class="fld w"><span>Deskripsi (opsional)</span><input class="inp" id="k_d"></label>
- <label class="fld w"><span>Kolom tabel, pisahkan dengan koma</span><textarea class="inp" id="k_c">${DEFCOLS.join(', ')}</textarea></label>
- <div class="w"><button class="btn gold" id="k_ok">Buat kategori</button></div></div>
- <div class="sec" style="margin-top:24px"><h4>Kategori buatan sendiri</h4><small>Menghapus hanya melepas dari menu, data di sheet tetap aman</small></div>
- <div class="grid">${CATS.map((c,i)=>`<div class="card ac"><div class="r"><span class="tag n">${esc(c.grup)}</span><button class="btn ghost sm del" data-x="${i}">Hapus</button></div><h5>${esc(c.nama)}</h5><p>${esc(c.sheet)}</p></div>`).join('')||'<div class="card empty" style="grid-column:1/-1">Belum ada kategori buatan sendiri.</div>'}</div>`;
- const auto=()=>{const g=$('#k_g').value==='__new'?$('#k_gn').value:$('#k_g').value,n=$('#k_n').value;$('#k_s').value=san(g.toLowerCase()==='divisi'?n:(g&&n?g+'_'+n:''))};
- $('#k_g').onchange=()=>{$('#k_nw').hidden=$('#k_g').value!=='__new';auto()};$('#k_gn').oninput=auto;$('#k_n').oninput=auto;
- $('#k_ok').onclick=async()=>{const g=($('#k_g').value==='__new'?$('#k_gn').value:$('#k_g').value).trim(),n=$('#k_n').value.trim(),cols=$('#k_c').value.split(/\s*[,;|]\s*/).map(x=>x.trim()).filter(Boolean),sh=san($('#k_s').value);
-  if(!g||!n||!sh||cols.length<2)return toast('Isi folder, nama kategori, dan minimal dua kolom');
-  const b=$('#k_ok');b.disabled=true;b.textContent='Membuat…';try{await addCat({grup:g,nama:n,sheet:sh,desc:$('#k_d').value.trim(),cols});toast('Kategori dibuat');location.hash='#/s/'+encodeURIComponent(sh)}catch(x){toast('Gagal: '+x.message);b.disabled=false;b.textContent='Buat kategori'}};
- document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const c=CATS[+b.dataset.x];modal(`<h3>Lepas kategori "${esc(c.nama)}"?</h3><p style="color:var(--mut);margin:0 0 18px">Menu dihapus dari sidebar. Tab dan datanya di Google Sheets tidak ikut terhapus.</p><div class="ma"><button class="btn ghost" id="mc">Batal</button><button class="btn" id="md" style="background:var(--bad)">Lepas</button></div>`);
-  $('#mc').onclick=closeM;$('#md').onclick=async()=>{try{await delCat(c.sheet);closeM();toast('Kategori dilepas');viewKat()}catch(x){toast('Gagal: '+x.message)}}})}
+async function viewAtur(){$('#ttl').textContent='Sumber data';$('#view').innerHTML='<div class="empty">Memuat…</div>';await loadAll(false);const n=ALL.length,ok=ALL.filter(x=>cache[x]&&!cache[x].missing&&src[x]==='live').length,sn=ALL.filter(x=>src[x]==='snap').length;
+ $('#view').innerHTML=`<div class="card form"><div class="w"><div class="sec"><h4>Terhubung ke Google Sheets</h4></div><p style="color:var(--mut);margin-bottom:16px">Seluruh data dibaca langsung dari satu spreadsheet. Untuk menambah, mengubah, atau menghapus arsip, edit di Google Sheets lalu tekan tombol Segarkan di atas.</p></div>
+ <label class="fld w"><span>ID Google Spreadsheet</span><input class="inp" value="${esc(CFG.id)}" readonly onclick="this.select()"></label>
+ <div class="w stats" style="margin:0 0 18px"><div class="stat"><div><b>${n}</b><small>Sheet terdaftar</small></div></div><div class="stat"><div><b>${ok}</b><small>Terbaca langsung</small></div></div><div class="stat"><div><b>${sn}</b><small>Memakai data cadangan</small></div></div></div>
+ <div class="w" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn gold" href="${SHEET_URL}" target="_blank" rel="noopener">Buka Google Sheets</a><button class="btn ghost" id="a_rf">Segarkan data</button></div>
+ <p class="w" style="color:var(--mut);margin-top:16px;font-size:13px">Agar data terbaca langsung, di Google Sheets klik Bagikan lalu ubah akses umum menjadi "Siapa saja yang memiliki link: Pelihat". Menu baru dapat ditambah dengan membuat tab baru dan mendaftarkannya di tab <b>_Kategori</b> (kolom Grup, Nama, Sheet, Deskripsi).</p></div>`;
+ $('#a_rf').onclick=()=>$('#rf').click()}
 /* ---------- surat ---------- */
 const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 const SM=new Set(['dan','di','ke','dari','yang','untuk','pada','dengan','atas','serta','atau','dalam','oleh','kepada','bagi','sebagai','tentang','terhadap','sampai','hingga','antara','tanpa']);
@@ -374,8 +330,8 @@ async function mkLetter(blank){try{if(!window.JSZip)throw new Error('Pustaka JSZ
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);toast('Surat berhasil diunduh')}
  catch(e){toast('Gagal membuat surat: '+(e.message||e))}}
 /* ---------- router ---------- */
-function route(){if(!AUTHED)return;buildSide();const h=location.hash.slice(1)||'/',p=h.split('/'),t=p[1],a=decodeURIComponent(p.slice(2).join('/'));$('#ttl').textContent='Dashboard';document.body.classList.toggle('home',!['s','g','surat','cari','atur','kat'].includes(t));
- try{if(t==='s')viewSheet(a);else if(t==='g')viewGroup(a);else if(t==='surat')viewSurat();else if(t==='cari')viewCari(a);else if(t==='atur')viewAtur();else if(t==='kat')viewKat();else viewDash()}catch(e){$('#view').innerHTML='<div class="card empty">Halaman gagal dimuat. Tekan Segarkan.</div>'}scrollTo(0,0)}
+function route(){if(!AUTHED)return;buildSide();const h=location.hash.slice(1)||'/',p=h.split('/'),t=p[1],a=decodeURIComponent(p.slice(2).join('/'));$('#ttl').textContent='Dashboard';document.body.classList.toggle('home',!['s','g','surat','cari','atur'].includes(t));
+ try{if(t==='s')viewSheet(a);else if(t==='g')viewGroup(a);else if(t==='surat')viewSurat();else if(t==='cari')viewCari(a);else if(t==='atur')viewAtur();else viewDash()}catch(e){$('#view').innerHTML='<div class="card empty">Halaman gagal dimuat. Tekan Segarkan.</div>'}scrollTo(0,0)}
 addEventListener('hashchange',route);
 (async()=>{const k=store.get('pd_k');if(k&&A.v&&SUB()){try{const h1=unhex(k);if(await verify(h1)){await unlock(h1);return showApp()}}catch(e){}store.del('pd_k')}showLogin()})();
 </script></body></html>
