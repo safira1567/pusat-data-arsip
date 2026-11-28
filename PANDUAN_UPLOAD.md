@@ -51,9 +51,9 @@ Situs ikut berubah dalam 1 sampai 3 menit. Tekan Ctrl+F5 untuk memuat ulang tanp
 ## F. Mengganti kata sandi atau akun
 Jalankan di terminal VS Code (butuh Node.js):
 ```
-node tools/ganti-sandi.mjs <username> <sandi-baru> <sandi-lama>
+node tools/ganti-sandi.mjs <username> <sandi-baru>
 ```
-Skrip memperbarui `assets/auth.js` dan `assets/data-cadangan.enc.js`. Lalu `git add .`, `git commit -m "Ganti sandi"`, `git push`.
+Skrip memperbarui `assets/auth.js`. Lalu `git add .`, `git commit -m "Ganti sandi"`, `git push`.
 
 ## G. Jika bermasalah
 | Masalah | Solusi |
@@ -62,7 +62,7 @@ Skrip memperbarui `assets/auth.js` dan `assets/data-cadangan.enc.js`. Lalu `git 
 | `remote origin already exists` | Jalankan `git remote set-url origin https://github.com/safira1567/pusat-data-arsip.git` |
 | Push ditolak (rejected) | Jalankan `git pull origin main --allow-unrelated-histories` lalu `git push` |
 | Halaman 404 | Pastikan Pages aktif dan `index.html` ada di root, bukan di dalam subfolder |
-| Data tampil "Data cadangan" | Spreadsheet belum dibagikan publik, lihat README |
+| Kategori "belum terbaca" | Periksa akses berbagi spreadsheet dan nama tab, lihat README |
 | Tombol unduh surat gagal | Periksa koneksi internet lalu muat ulang |
 
 ---
@@ -76,23 +76,15 @@ Tab `LP3H_Data` (11.451 baris) dan `LPH_Persuratan` (514 baris) belum terisi oto
 4. Di spreadsheet arsip, ubah nama tab hasil salinan dengan menghapus kata "Copy of" agar sama persis.
 5. Jangan memakai File → Impor dengan opsi "Ganti spreadsheet", karena akan menghapus tab yang sudah ada.
 
-# J. Struktur folder yang diunggah ke GitHub
+# J. Memperbarui dari versi lama
+Salin semua file versi baru ke folder repository, lalu **hapus** file data lama di folder `assets` yang tidak ada di versi baru:
 ```
-pusat-data-arsip/
-├── index.html
-├── assets/
-│   ├── auth.js
-│   ├── data-cadangan.enc.js
-│   ├── logo.png
-│   └── template-kop.js
-├── tools/ganti-sandi.mjs
-├── Template_KOP_Surat.docx
-├── 404.html
-├── .nojekyll
-├── .gitignore
-├── README.md
-└── PANDUAN_UPLOAD.md
+git rm --ignore-unmatch assets/data-cadangan.enc.js
+git add -A
+git commit -m "Versi baru: edit data lewat web"
+git push
 ```
+Seluruh isi folder, termasuk `assets/`, harus ikut diunggah.
 
 ---
 
@@ -103,4 +95,4 @@ Saat kotak "Rapikan huruf besar dan kecil otomatis" aktif:
 - Gelar dirapikan: Prof., Dr., M.Si., Ph.D, S.Gz.
 - Isi dan penutup: awal kalimat berhuruf kapital. Setelah singkatan seperti s.d., dll., dsb., dan no. huruf tidak dikapitalkan. Setelah tanda titik dua huruf tidak dikapitalkan.
 - Nama hari, bulan, Surabaya, Indonesia, dan Bapak/Ibu dikapitalkan.
-Jika ada istilah khusus yang belum terdaftar, tambahkan ke daftar `ACR` di `index.html`.
+Jika ada istilah khusus yang belum terdaftar, tambahkan ke daftar `ACR` di `assets/surat.js`.

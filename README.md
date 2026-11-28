@@ -1,37 +1,43 @@
 # Pusat Data Arsip – Pusat Halal Universitas Airlangga
 
-Dashboard arsip berbasis HTML statis (tanpa server dan tanpa Apps Script). Data dibaca langsung dari Google Sheets, dengan login, tabel arsip, pencarian global, dan pembuat surat resmi (.docx) memakai kop Pusat Halal. Tampilan menyesuaikan HP, tablet, dan PC.
+Dashboard arsip berbasis HTML statis. Data dibaca dari Google Sheets.
+
+## Fitur
+- **Dokumen:** tambah, lihat, edit, gandakan, hapus (satu atau banyak sekaligus), urungkan hapus.
+- **Kolom:** tambah, ubah nama, hapus, tampil/sembunyi.
+- **Kategori dan folder:** buat folder baru atau kategori baru, edit, hapus (khusus buatan sendiri).
+- **Kembali ke data asli:** per dokumen, per kategori, atau semuanya (mode lokal).
+- **Tabel:** cari dengan sorotan, saring per kolom, urutkan, atur jumlah per halaman, impor CSV, ekspor Excel/CSV, cetak.
+- **Lainnya:** favorit, grafik ringkas, riwayat aktivitas, pencarian semua arsip, mode gelap, tampilan HP, pembuat surat .docx. Tekan `/` atau `Ctrl+K` untuk mencari.
+
+## Dua mode penyimpanan
+- **Lokal (bawaan):** perubahan hanya tersimpan di browser itu. Google Sheets tidak diubah.
+- **Online:** perubahan tersimpan ke Google Sheets. Lihat `PANDUAN_MODE_ONLINE.md`.
 
 ## Struktur folder
 | File | Fungsi |
 |---|---|
-| `index.html` | Aplikasi utama (HTML, CSS, dan JavaScript, mudah dibaca dan diedit) |
-| `assets/data-cadangan.enc.js` | Data cadangan dari xlsx, **terenkripsi** (AES-GCM), baru terbuka setelah login berhasil |
-| `assets/auth.js` | Hash akun login (bukan sandi asli) |
-| `assets/logo.png` | Logo Universitas Airlangga untuk header |
-| `tools/ganti-sandi.mjs` | Skrip Node untuk mengganti username/sandi |
-| `assets/template-kop.js` | Template kop surat (.docx) dalam format base64 |
-| `Template_KOP_Surat.docx` | Salinan template asli (arsip, tidak dibaca aplikasi) |
-| `404.html` | Mengarahkan alamat yang salah ke halaman utama |
-| `.nojekyll`, `.gitignore` | Pengaturan GitHub Pages dan Git |
-| `PANDUAN_UPLOAD.md` | Panduan upload dan pemasangan lengkap |
-
-Seluruh folder, termasuk `assets/`, harus ikut diunggah ke GitHub.
-
-## Mengubah data
-Edit langsung di Google Sheets (tombol **Edit di Google Sheets**), lalu tekan **Segarkan** di dashboard. Menu baru: buat tab baru di spreadsheet dan daftarkan satu baris di tab `_Kategori` (kolom Grup, Nama, Sheet, Deskripsi).
+| `index.html` | Kerangka halaman |
+| `assets/style.css` | Tampilan |
+| `assets/config.js` | ID spreadsheet dan URL Apps Script (opsional) |
+| `assets/data.js` | Pembacaan data, penyimpanan perubahan, kategori |
+| `assets/ui.js` | Dialog, form, impor dan ekspor |
+| `assets/app.js` | Menu dan halaman |
+| `assets/surat.js` | Pembuat surat |
+| `assets/auth.js`, `assets/auth-ui.js` | Login |
+| `assets/template-kop.js` | Template kop surat |
+| `assets/logo.png` | Logo |
+| `apps-script/Code.gs` | Skrip mode online |
+| `tools/ganti-sandi.mjs` | Ganti username/sandi |
 
 ## Login
-Seluruh halaman dan data cadangan terkunci sampai login benar. Sandi disimpan sebagai hash PBKDF2 (200.000 putaran), salah sandi tidak membuka apa pun, dan 5 kali salah mengunci login 30 detik. Sandi awal diberikan langsung oleh pembuat. Segera ganti:
+Akun login tidak berubah dari versi sebelumnya. Untuk mengganti:
 ```
-node tools/ganti-sandi.mjs <username> <sandi-baru> <sandi-lama>
+node tools/ganti-sandi.mjs <username> <sandi-baru>
 ```
-Lalu `git add . && git commit -m "Ganti sandi" && git push`. Simpan file `data-cadangan.ASLI.js` (tidak diunggah, ada di `.gitignore`) di komputer sendiri.
 
 ## Sumber data
-Spreadsheet: `1T8tCIZgkJepqbEFH8n8xFjviI8TFfwY9uYuPNd-4-dc`.
-Agar terbaca langsung: Bagikan, akses umum **Siapa saja yang memiliki link: Pelihat**, lalu tekan **Segarkan** di dashboard.
-Nama tab harus sama persis dengan yang ada di `index.html` (konstanta `DIV` dan `ORG`). Data cadangan lama tidak dipakai (`USE_SNAP=false`).
+ID spreadsheet ada di `assets/config.js`. Untuk mode lokal: Bagikan → **Siapa saja yang memiliki link: Pelihat**. Nama tab harus sama persis dengan daftar di `assets/data.js` (`DIV0`, `ORG0`).
 
 ## Catatan keamanan
-Situs ini statis, jadi login dijalankan di browser. Data cadangan terenkripsi, tetapi spreadsheet yang dibagikan publik (Siapa saja dengan link) tetap bisa dibaca siapa pun yang tahu ID-nya. Jangan menaruh data rahasia di spreadsheet yang dibagikan publik, dan ganti token di `Code.gs`.
+Login berjalan di browser, jadi hanya membatasi tampilan. Spreadsheet yang dibagikan publik tetap bisa dibaca siapa pun yang tahu ID-nya, dan ID tersebut ada di kode situs. Jangan menaruh data sensitif (data pegawai, NIK, keuangan) di spreadsheet publik. Gunakan mode online dengan spreadsheet **Dibatasi**.
